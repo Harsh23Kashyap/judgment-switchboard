@@ -1,0 +1,53 @@
+{
+  "reviewed_at": "2026-11-28",
+  "implementation_commit": "dfb26dfc5af52ea7325dde49f34fce90d5945dc9",
+  "ci_run": 46072364386,
+  "ci_url": "https://github.com/Harsh23Kashyap/judgment-switchboard/actions/runs/46072364386",
+  "ci_conclusion": "success",
+  "hosted_url": "https://harsh23kashyap.github.io/judgment-switchboard/",
+  "report_url": "https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-judgment-switchboard/9b1skx0fy6b1i9jrc3jhm0",
+  "source": "Official PageSpeed Insights UI via CUA; Lighthouse 13.6.0 laboratory service",
+  "mobile": {
+    "performance": 100,
+    "accessibility": 100,
+    "best_practices": 100,
+    "seo": 100,
+    "fcp_seconds": 1.0,
+    "lcp_seconds": 1.0,
+    "tbt_ms": 0,
+    "cls": 0,
+    "speed_index_seconds": 2.5
+  },
+  "desktop": {
+    "performance": 100,
+    "accessibility": 100,
+    "best_practices": 100,
+    "seo": 100,
+    "fcp_seconds": 0.3,
+    "lcp_seconds": 0.3,
+    "tbt_ms": 0,
+    "cls": 0,
+    "speed_index_seconds": 0.4
+  },
+  "before_font_fix": {
+    "mobile_performance": 98,
+    "mobile_cls": 0.083,
+    "desktop_cls": 0.06
+  },
+  "axe": {
+    "version": "4.10.3",
+    "light_violations": 0,
+    "dark_violations": 0,
+    "normal_page_passes": 42,
+    "manual_contrast_nodes": 9,
+    "source_dialog_violations": 0,
+    "source_dialog_passes": 19
+  },
+  "field_data_available": false,
+  "manual_limits": [
+    "Complete live spoken screen-reader session not performed.",
+    "Print and every assistive-technology/browser combination untested.",
+    "Lab scores vary; no field Core Web Vitals or production safety claim."
+  ],
+  "outreach_sent": false
+}

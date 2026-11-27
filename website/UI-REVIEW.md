@@ -15,7 +15,7 @@ Reviewed 28 November 2026 against the current UI skill, its visual-audit rubric,
 
 CUA browser checks covered all five model buttons, true/false and outcome selectors, search/empty/reset, pagination, selected-case comparison, the four outcome groups, exact tables and disclosures, replay/pause, theme switching and copying a case link. The clipboard contained the expected selected model/case URL. An invalid shared case recovered to an actual saved example with an explicit status notice.
 
-The application was inspected at actual 1280/1440px desktop and 390px phone widths. At 390px and 200% toolbar text size, document width remained 390px. The earlier large-type header/scope-strip overflow was corrected. The list scrolls independently, and case labels wrap rather than overlap the next row. Screenshots cover the opening, explorer, local results and large text.
+The application was inspected at actual 1280/1440px desktop, 768px tablet and 390px phone widths. At 390px and 200% toolbar text size, document width remained 390px. The earlier large-type header/scope-strip overflow was corrected. The list scrolls independently, and case labels wrap rather than overlap the next row. Screenshots cover the opening, explorer, local results and large text.
 
 The native source dialog initially needed explicit viewport sizing. Its Content/Styles/Apply/Back controls are now usable; applying unchanged source and cancelling edit mode preserves model selection and application listeners. Source line numbers are decorative to assistive technology, and inactive-tab contrast was increased. The full formatting infrastructure is present; every formatting command was not independently exercised.
 
@@ -44,3 +44,13 @@ Reviewed authored scripts, templates, controls, README, source notes and finding
 Clean Slop editorial assessment: 44/50 (directness 9, rhythm 8, trust 9, authenticity 9, density 9). This is a subjective writing review, not an authorship detector. No gratuitous comment blocks or fake TODOs were found in the authored study code.
 
 The fresh local section prominently reports the neutral prompt's all-accept collapse, includes a constant-label diagnostic, and shows the stronger factual baseline. A favorable paired statistic is confined to the exact-method disclosure with its limitation. No planned inference is displayed as a measured result.
+
+## Hosted verification
+
+Implementation `dfb26df` passed [GitHub Actions and Pages](https://github.com/Harsh23Kashyap/judgment-switchboard/actions/runs/46072364386). The hosted application loads its model files and saved local results; an independent Chrome CUA check also opened the inspector and loaded 1,578 GPT cases. The inspected working pages had no console warnings or errors.
+
+[Official PageSpeed report](https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-judgment-switchboard/9b1skx0fy6b1i9jrc3jhm0), 28 November 2026 03:21 IST: performance/accessibility/best-practices/SEO all 100 on mobile and desktop. Mobile FCP/LCP 1.0s, TBT 0ms, CLS 0 and Speed Index 2.5s; desktop FCP/LCP 0.3s, TBT 0ms, CLS 0 and Speed Index 0.4s. No field data is available.
+
+The first mobile report scored 98 with CLS 0.083. Its shift culprit was the framing figure below the text. Preloading the body font with `font-display: optional` removed the late font swap in the subsequent measured report, reducing CLS to 0. This follows [the Chrome team's font-loading guidance](https://web.dev/articles/preload-optional-fonts). The remaining 32KiB cache-lifetime observation concerns GitHub Pages response headers.
+
+The requested UI Skills CLI was run through npx at version 0.2.4. Its routing/category instructions, fixing-accessibility and fixing-motion-performance guidance were read and applied. The source-dialog labels, focus restoration and contrast were checked; motion uses finite transform/opacity effects and stops outside the visible scene or when the page is hidden. No animation library was added. Raw CLI output stays in private QA.
