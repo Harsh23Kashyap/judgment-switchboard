@@ -861,6 +861,21 @@ th {
     overflow-wrap: anywhere;
   }
 }
+#ui-toolbar button {
+  padding: 0 !important;
+  min-width: 44px;
+  min-height: 44px;
+}
+#ui-edit-bar button {
+  padding: 0 !important;
+  min-height: 44px;
+  min-width: 44px;
+  width: auto !important;
+}
+#ui-toolbar button svg,
+#ui-edit-bar button svg {
+  flex-shrink: 0;
+}
 #ui-toolbar button svg {
   stroke: #281e32 !important;
 }

@@ -56,3 +56,8 @@ The first mobile report scored 98 with CLS 0.083. Its shift culprit was the fram
 The requested UI Skills CLI was run through npx at version 0.2.4. Its routing/category instructions, fixing-accessibility and fixing-motion-performance guidance were read and applied. The source-dialog labels, focus restoration and contrast were checked; motion uses finite transform/opacity effects and stops outside the visible scene or when the page is hidden. No animation library was added. Raw CLI output stays in private QA.
 
 A later utility-only check at 390px and 200% text found that the source header clipped Back. Header/button groups now wrap; Back spans x=140.23–230.38 inside the 390px viewport and was clicked successfully. Font scale and viewport were restored after the test. This hidden-editor CSS change leaves the dated opening-page performance report separate from its newer publication commit.
+
+
+## Shared editor repair, 28 November 2026
+
+Source editing, rollback and HTML extraction now target the explicit `ui-page-styles` stylesheet. Toolbar and edit controls retain visible SVGs inside minimum 44px targets. At 390px and 200% text, the source header wraps and Back remains reachable. Applying a temporary outline through Styles changed the app; Cancel removed the rule. Application controls still responded afterward. See `results/editor-utility-audit.json`. Existing Lighthouse scores remain dated to their original implementation; no new spoken screen-reader session was performed.
