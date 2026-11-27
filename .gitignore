@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+sources/upstream/
+sources/paper.pdf
+sources/paper.txt
+website/qa/
+website/dist/
+.DS_Store
+
+sources/released/data/
+results/local-run.log
+PROFILE.md
+EMAIL.md

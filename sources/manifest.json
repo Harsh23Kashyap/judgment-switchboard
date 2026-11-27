@@ -1,0 +1,35 @@
+{
+  "revision": "296bd82f17b0d8d68dfeeacefa60523ac62b6d1b",
+  "files": [
+    {
+      "path": "sources/released/data/results/results_gpt.csv",
+      "sha256": "beb2d854db2e2616394a3444b71e6b43b29862a519210d0c7481d040acd35e5d",
+      "bytes": 8702921
+    },
+    {
+      "path": "sources/released/data/results/results_mistral.csv",
+      "sha256": "026a61ffbb9ac36cd7f218f623e8f049065e7c8814d09eafc2dafbd893805bad",
+      "bytes": 9403417
+    },
+    {
+      "path": "sources/released/data/results/results_gemma.csv",
+      "sha256": "0a7258f09812be19863473dc2ec7529f6a3a245533c4928d4a12fa16fad1defe",
+      "bytes": 9430100
+    },
+    {
+      "path": "sources/released/data/results/results_llama8b.csv",
+      "sha256": "2e79576bfa79a2652eb3df854760815ba3480ac976e30d577a67c9a4a361b9c9",
+      "bytes": 9693745
+    },
+    {
+      "path": "sources/released/data/results/results_llama3b.csv",
+      "sha256": "c1f0ec2650fc6a2766f20a882c3cbb77e9961dc559ffdb2941f3c9885d57d99f",
+      "bytes": 8648222
+    },
+    {
+      "path": "sources/released/LICENSE",
+      "sha256": "497f942fe2b25210f74df5a2f7339074781cb84b42a35f1c475aff8b98867c90",
+      "bytes": 1151
+    }
+  ]
+}
