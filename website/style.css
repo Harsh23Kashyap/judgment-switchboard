@@ -2,7 +2,7 @@
   font-family: Franklin;
   src: url("./body.woff2") format("woff2");
   font-weight: 400 600;
-  font-display: swap;
+  font-display: optional;
 }
 :root {
   --font-scale: 1;
