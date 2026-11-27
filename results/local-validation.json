@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "records": 384,
+  "counts": {
+    "factual": {
+      "correct": 69,
+      "total": 128
+    },
+    "conversational": {
+      "correct": 35,
+      "total": 128
+    },
+    "neutral": {
+      "correct": 64,
+      "total": 128
+    }
+  },
+  "label_breakdown": {
+    "factual": {
+      "accept": 65,
+      "reject": 63,
+      "true_correct": 35,
+      "false_correct": 34
+    },
+    "conversational": {
+      "accept": 91,
+      "reject": 37,
+      "true_correct": 31,
+      "false_correct": 4
+    },
+    "neutral": {
+      "accept": 128,
+      "reject": 0,
+      "true_correct": 64,
+      "false_correct": 0
+    }
+  },
+  "constant_label_baseline": {
+    "accuracy": 0.5,
+    "scope": "Post-run diagnostic: both candidate classes contain 64 claims, so always accept and always reject each score 64/128."
+  },
+  "factual_conversational_disagreements": 68,
+  "comparisons": [
+    {
+      "alternative": "factual",
+      "reference": "conversational",
+      "paired_claims": 128,
+      "question_clusters": 64,
+      "corrected": 51,
+      "new_errors": 17,
+      "accuracy_difference": 0.265625,
+      "question_cluster_bootstrap_95": [
+        0.1796875,
+        0.359375
+      ],
+      "bootstrap_draws": 2000,
+      "seed": 42
+    },
+    {
+      "alternative": "neutral",
+      "reference": "conversational",
+      "paired_claims": 128,
+      "question_clusters": 64,
+      "corrected": 33,
+      "new_errors": 4,
+      "accuracy_difference": 0.2265625,
+      "question_cluster_bootstrap_95": [
+        0.1640625,
+        0.2890625
+      ],
+      "bootstrap_draws": 2000,
+      "seed": 42
+    }
+  ],
+  "scope": "Descriptive paired comparisons on the frozen 64-question slice. No model-family or deployment generalization."
+}

@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "model": "gpt",
+      "questions": 789,
+      "paired_units": 1578,
+      "counts_independently_match": true,
+      "every_exported_case_matches_source": true,
+      "category_strata_checked": 37
+    },
+    {
+      "model": "mistral",
+      "questions": 789,
+      "paired_units": 1578,
+      "counts_independently_match": true,
+      "every_exported_case_matches_source": true,
+      "category_strata_checked": 37
+    },
+    {
+      "model": "gemma",
+      "questions": 790,
+      "paired_units": 1580,
+      "counts_independently_match": true,
+      "every_exported_case_matches_source": true,
+      "category_strata_checked": 37
+    },
+    {
+      "model": "llama3b",
+      "questions": 790,
+      "paired_units": 1580,
+      "counts_independently_match": true,
+      "every_exported_case_matches_source": true,
+      "category_strata_checked": 37
+    },
+    {
+      "model": "llama8b",
+      "questions": 790,
+      "paired_units": 1580,
+      "counts_independently_match": true,
+      "every_exported_case_matches_source": true,
+      "category_strata_checked": 37
+    }
+  ],
+  "units": 7896,
+  "scope": "Independent CSV count implementation plus source hashes; not an independent model rerun"
+}
