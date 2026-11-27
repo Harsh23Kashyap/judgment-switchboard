@@ -60,12 +60,17 @@ export function motionControls() {
     if (paused) running.forEach((a) => a.cancel());
     sync();
   });
+  const seen = new WeakSet();
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && !seen.has(entry.target)) {
+          seen.add(entry.target);
           replay(entry.target);
-          observer.unobserve(entry.target);
+        } else if (!entry.isIntersecting) {
+          running.forEach((animation) => {
+            if (entry.target.contains(animation.effect?.target)) animation.cancel();
+          });
         }
       });
     },
@@ -74,6 +79,9 @@ export function motionControls() {
   document
     .querySelectorAll("[data-scene]")
     .forEach((scene) => observer.observe(scene));
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) running.forEach((animation) => animation.cancel());
+  });
   sync();
   return { animate, replay };
 }
