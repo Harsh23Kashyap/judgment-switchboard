@@ -623,15 +623,18 @@ th {
 .skip {
   position: fixed;
   left: 16px;
-  top: -100px;
+  top: 16px;
   padding: 12px;
   z-index: 20000;
   background: var(--ink);
   color: var(--paper);
+
+  max-width: calc(100% - 32px);
+  transform: translateY(calc(-100% - 32px));
 }
 .skip:focus {
   top: 16px;
-}
+ transform: none; }
 #ui-toolbar {
   background: white !important;
   color: #281e32 !important;
