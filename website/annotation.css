@@ -281,3 +281,32 @@
     font-size: calc(40px * var(--font-scale));
   }
 }
+
+.annotation-flow {
+  margin: 0 0 20px;
+  color: var(--ink);
+}
+.annotation-flow figcaption {
+  font-size: calc(13px * var(--font-scale));
+  color: var(--muted);
+}
+.annotation-flow svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 150px;
+}
+.annotation-flow text {
+  font:
+    16px Franklin,
+    sans-serif;
+  fill: currentColor;
+}
+.large-type .annotation-flow {
+  display: none;
+}
+@media (max-width: 600px) {
+  .annotation-flow {
+    display: none;
+  }
+}

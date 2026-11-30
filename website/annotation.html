@@ -111,6 +111,53 @@
           role="group"
           aria-label="Review sequence"
         >
+          <figure class="annotation-flow">
+            <figcaption>
+              Reader's sequence · prompt order is shown above
+            </figcaption>
+            <svg
+              viewBox="0 0 600 112"
+              role="img"
+              aria-labelledby="annotation-flow-title annotation-flow-desc"
+            >
+              <title id="annotation-flow-title">
+                Four steps of a cited review
+              </title>
+              <desc id="annotation-flow-desc">
+                Question, candidate answer, evidence passage, then personal
+                review. A marker follows these four finite reader steps only
+                when Play is started. The numbered buttons and status text
+                provide the same sequence.
+              </desc>
+              <path
+                d="M45 74H555"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <g fill="currentColor">
+                <circle cx="45" cy="74" r="3" />
+                <circle cx="215" cy="74" r="3" />
+                <circle cx="385" cy="74" r="3" />
+                <circle cx="555" cy="74" r="3" />
+              </g>
+              <g text-anchor="middle">
+                <text x="45" y="35">Question</text>
+                <text x="215" y="35">Candidate</text>
+                <text x="385" y="35">Passage</text>
+                <text x="555" y="35">Review</text>
+              </g>
+              <circle
+                id="annotation-flow-marker"
+                cx="45"
+                cy="74"
+                r="10"
+                fill="var(--focus)"
+                stroke="var(--surface)"
+                stroke-width="3"
+              />
+            </svg>
+          </figure>
           <div
             class="annotation-steps"
             role="group"

@@ -10,9 +10,9 @@ Condition drafts,pass,Switching mapping restores prior decision/excerpt/note,rel
 Invalid excerpt,pass,Nonverbatim excerpt rejected and focused,native continuation state
 Save/reload/remove/Undo,pass,One review restored after reload; Undo restores removed review,reload-filter-citation-undo.txt
 Actual JSON/Markdown exports,pass,Downloaded bytes retain source hashes and revealed=false,first-personal-review.json; first-personal-review.md
-Finite playback,pass,Play/Pause/Resume ends4of4 with Replay; Next disabled,finite-motion-native.txt
+Finite playback,pass,Native-started authored SVG travel12distinct animation transforms; finite endpoint and semantic controls,svg-finite-playback.json; finite-motion-native.txt
 Page pause/direct step,pass,Playback disabled; direct final step works,editor-cancel-native.txt
-OS reduced motion/offscreen timing,partial,Source paths; OS preference and separately timed offscreen native proof unverified,
+OS reduced motion/offscreen timing,partial,Timed offscreen cancellation verified80samples/8seconds; OS reduced-motion preference unverified,svg-offscreen-stop.json
 Editor Content/Styles/Apply/Cancel,pass,Modes opened; unchanged style applied; Cancel restores controls/drafts,editor-cancel-native.txt
 Original lazy observer after editor restore,pass,"Cancel before original load, then original CTA loads1578GPT rows",editor-original-observer-native.txt
 Network failure/retry,pass,Authored503 followed by successful64-question recovery,network-retry-native.txt

@@ -36,6 +36,8 @@ let choices = {
   placement: "before",
   mapping: "correct_1",
 };
+let flowStep = 0,
+  flowAnimation = null;
 const drafts = new Map(),
   revealed = new Set();
 function row() {
@@ -156,6 +158,27 @@ function renderList() {
     : "<p>No matching questions. Clear filters to restore the frozen cohort.</p>";
 }
 function renderSequence() {
+  const marker = $("annotation-flow-marker");
+  flowAnimation?.cancel();
+  flowAnimation = null;
+  if (marker) {
+    marker.setAttribute("transform", `translate(${step * 170},0)`);
+    if (
+      timer &&
+      step !== flowStep &&
+      !reduced.matches &&
+      !document.documentElement.classList.contains("motion-paused")
+    ) {
+      flowAnimation = marker.animate(
+        [
+          { transform: `translate(${flowStep * 170}px,0)` },
+          { transform: `translate(${step * 170}px,0)` },
+        ],
+        { duration: 650, easing: "cubic-bezier(.22,1,.36,1)" },
+      );
+    }
+    flowStep = step;
+  }
   $("annotation-prev").disabled = step === 0;
   $("annotation-next").disabled = step === 3;
   document
