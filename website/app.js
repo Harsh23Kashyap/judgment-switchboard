@@ -204,6 +204,7 @@ document.addEventListener("change", (event) => {
 document.addEventListener("ui-content-restored", () => {
   render();
   adapt();
+  observeOriginal();
 });
 try {
   if (localStorage.getItem("judgment-theme") === "dark") {
@@ -211,12 +212,16 @@ try {
     $("theme").setAttribute("aria-label", "Switch to light theme");
   }
 } catch {}
-new IntersectionObserver(
-  (entries, observer) => {
-    if (entries.some((e) => e.isIntersecting)) {
+let originalObserver;
+function observeOriginal() {
+  originalObserver?.disconnect();
+  if (rows.length) return;
+  originalObserver = new IntersectionObserver((entries, observer) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
       load();
       observer.disconnect();
     }
-  },
-  { rootMargin: "0px" },
-).observe($("lab"));
+  }, {rootMargin: "0px"});
+  originalObserver.observe($("lab"));
+}
+observeOriginal();

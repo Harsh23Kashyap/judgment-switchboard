@@ -1,0 +1,28 @@
+component,status,observation,proof
+Question list and source passage,pass,64 rows loaded; source and selected fusion question read,first-review-reveal.txt
+Candidate and frame selectors,pass,"Yes/No, speaker swap, factual and neutral inspected",frame-candidate-native.txt
+Response mapping,pass,Literal1 changes Accept toReject under reverse mapping,reversed-mapping-native.txt
+Evidence placement,pass,Before/after reorder task/passage; absent hides passage behind explicit disclosure,native continuation state
+Search empty/clear,pass,Zero matches leaves selected question open; Clear restores list,reload-filter-citation-undo.txt
+Reviewed filter,pass,One saved question shown,reload-filter-citation-undo.txt
+Unreviewed/disagreement filters,pending,Final native capture required,
+Condition drafts,pass,Switching mapping restores prior decision/excerpt/note,reload-filter-citation-undo.txt
+Invalid excerpt,pass,Nonverbatim excerpt rejected and focused,native continuation state
+Save/reload/remove/Undo,pass,One review restored after reload; Undo restores removed review,reload-filter-citation-undo.txt
+Actual JSON/Markdown exports,pass,Downloaded bytes retain source hashes and revealed=false,first-personal-review.json; first-personal-review.md
+Finite playback,pass,Play/Pause/Resume ends4of4 with Replay; Next disabled,finite-motion-native.txt
+Page pause/direct step,pass,Playback disabled; direct final step works,editor-cancel-native.txt
+OS reduced motion/offscreen timing,partial,Source paths; OS preference and separately timed offscreen native proof unverified,
+Editor Content/Styles/Apply/Cancel,pass,Modes opened; unchanged style applied; Cancel restores controls/drafts,editor-cancel-native.txt
+Original lazy observer after editor restore,pending,Source corrected; final native case required,
+Network failure/retry,pass,Authored503 followed by successful64-question recovery,network-retry-native.txt
+Malformed evidence,pass,"After cache revalidation correction, invalid choice leaves workspace inert",malformed-evidence-native.txt
+Malformed storage,pass,"Preserved store, in-memory save/export and exact backup restoration",malformed-storage-memory-save.txt
+Original explorer regressions,partial,GPT/Gemma/Llamas loaded; filters/empty/reset checked; separate Mistral completed-load capture pending,original-regressions-native.txt
+390px overview,pass,1616/2679 desktop/phone overview heights; phone0violations,dilek-reading-height-390.json
+390px dark200% expanded,partial,Nested landmark fixed; real text-scale event yields390px/nooverflow; final role-fix audit pending,first-expanded-audit-failure.json
+768px light expanded,partial,"0violations;16contrast+2role incompletes, roles now fixed; final audit pending",dilek-reading-axe-768-1-light.json
+Keyboard skip/focus,pending,Native final capture required,
+Visual screenshots and new-workspace contrast,pending,Final capture/check required,
+Spoken screen reader,unverified,No spoken-reader session performed,
+Hosted publication/performance,pending,Upgrade not pushed or counted complete,

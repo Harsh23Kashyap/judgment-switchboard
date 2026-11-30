@@ -142,7 +142,7 @@ function renderList() {
   const found = matches();
   $("annotation-count").textContent =
     found.length +
-    " matching questions" +
+    (found.length === 1 ? " matching question" : " matching questions") +
     (!found.some((r) => r.id === selected)
       ? "; the selected question remains open."
       : ".");
@@ -292,6 +292,7 @@ async function load() {
   try {
     const response = await fetch(
       "./annotation-data.json?v=ANNOTATION_DATA_VERSION",
+      { cache: "no-cache" },
     );
     if (!response.ok) throw Error("network");
     data = validateBundle(await response.json());

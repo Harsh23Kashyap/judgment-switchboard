@@ -19,7 +19,7 @@
   <button id="annotation-retry" hidden>Retry evidence load</button>
   <div id="annotation-workspace" hidden>
     <div class="annotation-grid">
-      <aside aria-label="Choose a benchmark question">
+      <div role="group" aria-label="Choose a benchmark question">
         <label for="annotation-search">Find a question</label
         ><input type="search" id="annotation-search" autocomplete="off" />
         <label for="annotation-filter">Question filter</label
@@ -40,7 +40,7 @@
           aria-label="Matching benchmark questions"
         ></div>
         <button id="annotation-clear">Clear filters</button>
-      </aside>
+      </div>
       <div>
         <div id="annotation-case" tabindex="-1">
           <h3 id="annotation-question"></h3>
@@ -93,6 +93,7 @@
         <div
           id="annotation-sheet"
           class="annotation-sheet"
+          role="group"
           aria-label="Selected experimental condition"
         ></div>
         <p class="note">
@@ -107,6 +108,7 @@
         <div
           class="annotation-sequence"
           id="annotation-sequence"
+          role="group"
           aria-label="Review sequence"
         >
           <div
