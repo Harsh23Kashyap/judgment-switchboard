@@ -25,3 +25,11 @@ A separate QA origin preserved its prior storage before introducing authored mal
 ## Outstanding gates
 
 Final visual/responsive/source-editor regressions, remaining selectors/keyboard/contrast checks, public-scope review, exact-head CI/deployment, all-file actual artifact equality and first official hosted mobile/desktop performance remain pending. Human utility remains unrun. No outreach was sent.
+
+## Final local checks
+
+Tab/Enter on the skip link opens the review disclosure and focuses its region. Remaining unreviewed/disagreement filters show63/54 questions respectively; selecting the base-runner question changes the source row and passage. After editor Cancel before the original model had loaded, the original CTA loads1578 GPT judgments; switching Mistral loads its1578 rows. The actual toolbar reaches200% and was restored to100%.
+
+Final expanded390px/dark/200% audit:zero violations,390px document width,61 contrast incompletes. Final expanded768px/light audit:zero violations,768px document width,16 contrast incompletes. No role incompletes remain. The final default phone overview height is2658px versus6778 baseline; desktop1616 versus4086. Main CTA ends at550/511 respectively in648px frames. Desktop and phone openings were visually inspected and captured natively. New-workspace visible text/background sampling found no pair below4.5:1 (minimum4.651light/6.081dark); this limited computation excludes SVG, gradients, ancestor opacity and disabled controls. It does not resolve all whole-document incompletes.
+
+OS reduced-motion preference, separate offscreen timing, spoken-reader speech, print and every formatting command remain unverified. Human usefulness and the proposed next study remain unrun. Public release and hosted checks are recorded separately after deployment.

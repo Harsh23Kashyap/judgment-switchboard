@@ -5,7 +5,7 @@ Response mapping,pass,Literal1 changes Accept toReject under reverse mapping,rev
 Evidence placement,pass,Before/after reorder task/passage; absent hides passage behind explicit disclosure,native continuation state
 Search empty/clear,pass,Zero matches leaves selected question open; Clear restores list,reload-filter-citation-undo.txt
 Reviewed filter,pass,One saved question shown,reload-filter-citation-undo.txt
-Unreviewed/disagreement filters,pending,Final native capture required,
+Unreviewed/disagreement filters,pass,63 unreviewed and54 disagreement questions; another question selected,remaining-filters-case-native.txt
 Condition drafts,pass,Switching mapping restores prior decision/excerpt/note,reload-filter-citation-undo.txt
 Invalid excerpt,pass,Nonverbatim excerpt rejected and focused,native continuation state
 Save/reload/remove/Undo,pass,One review restored after reload; Undo restores removed review,reload-filter-citation-undo.txt
@@ -14,15 +14,15 @@ Finite playback,pass,Play/Pause/Resume ends4of4 with Replay; Next disabled,finit
 Page pause/direct step,pass,Playback disabled; direct final step works,editor-cancel-native.txt
 OS reduced motion/offscreen timing,partial,Source paths; OS preference and separately timed offscreen native proof unverified,
 Editor Content/Styles/Apply/Cancel,pass,Modes opened; unchanged style applied; Cancel restores controls/drafts,editor-cancel-native.txt
-Original lazy observer after editor restore,pending,Source corrected; final native case required,
+Original lazy observer after editor restore,pass,"Cancel before original load, then original CTA loads1578GPT rows",editor-original-observer-native.txt
 Network failure/retry,pass,Authored503 followed by successful64-question recovery,network-retry-native.txt
 Malformed evidence,pass,"After cache revalidation correction, invalid choice leaves workspace inert",malformed-evidence-native.txt
 Malformed storage,pass,"Preserved store, in-memory save/export and exact backup restoration",malformed-storage-memory-save.txt
-Original explorer regressions,partial,GPT/Gemma/Llamas loaded; filters/empty/reset checked; separate Mistral completed-load capture pending,original-regressions-native.txt
+Original explorer regressions,pass,All five models load; Mistral1578 captured; original filters/empty/Reset,editor-original-observer-native.txt; original-regressions-native.txt
 390px overview,pass,1616/2679 desktop/phone overview heights; phone0violations,dilek-reading-height-390.json
-390px dark200% expanded,partial,Nested landmark fixed; real text-scale event yields390px/nooverflow; final role-fix audit pending,first-expanded-audit-failure.json
-768px light expanded,partial,"0violations;16contrast+2role incompletes, roles now fixed; final audit pending",dilek-reading-axe-768-1-light.json
-Keyboard skip/focus,pending,Native final capture required,
-Visual screenshots and new-workspace contrast,pending,Final capture/check required,
+390px dark200% expanded,pass,Final zero violations; width390;61contrast incompletes retained,dilek-reading-axe-390-2-dark-final.json
+768px light expanded,pass,Final zero violations; width768;16contrast incompletes retained,dilek-reading-axe-768-1-light-final.json
+Keyboard skip/focus,pass,Tab/Enter opens review and focuses its region; actual toolbar200/restored,keyboard-skip-native.txt; actual-toolbar-200-native.txt
+Visual screenshots and new-workspace contrast,pass,Desktop/390phone visually inspected; observed text pairs>=4.65light/6.08dark; SVG/opacity gaps excluded,final-desktop-opening.png; final-phone-opening.png; dilek-text-contrast-light.json
 Spoken screen reader,unverified,No spoken-reader session performed,
 Hosted publication/performance,pending,Upgrade not pushed or counted complete,
