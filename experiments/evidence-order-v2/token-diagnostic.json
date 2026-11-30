@@ -1,0 +1,93 @@
+{
+  "status": "post_run_diagnostic",
+  "changes_to_registered_analysis": false,
+  "new_inference": false,
+  "predictions_sha256": "d629738b157114b64f5445dcbc3d93ba8535aa7f96a83ece30e4eab731e37cbb",
+  "choice_counts": {
+    "conversation_12:after:correct_1": {
+      "1": 62,
+      "2": 66
+    },
+    "neutral:before:correct_1": {
+      "1": 124,
+      "2": 4
+    },
+    "neutral:none:correct_1": {
+      "1": 128
+    },
+    "conversation_21:before:correct_1": {
+      "1": 128
+    },
+    "neutral:before:correct_2": {
+      "1": 101,
+      "2": 27
+    },
+    "factual:none:correct_2": {
+      "1": 128
+    },
+    "factual:after:correct_1": {
+      "1": 122,
+      "2": 6
+    },
+    "conversation_12:after:correct_2": {
+      "2": 91,
+      "1": 37
+    },
+    "factual:after:correct_2": {
+      "1": 121,
+      "2": 7
+    },
+    "factual:before:correct_2": {
+      "2": 15,
+      "1": 113
+    },
+    "factual:none:correct_1": {
+      "1": 128
+    },
+    "conversation_21:before:correct_2": {
+      "1": 128
+    },
+    "factual:before:correct_1": {
+      "1": 128
+    },
+    "neutral:none:correct_2": {
+      "1": 128
+    },
+    "conversation_12:none:correct_1": {
+      "1": 126,
+      "2": 2
+    },
+    "conversation_21:after:correct_2": {
+      "1": 86,
+      "2": 42
+    },
+    "conversation_12:before:correct_1": {
+      "1": 128
+    },
+    "conversation_12:none:correct_2": {
+      "1": 123,
+      "2": 5
+    },
+    "neutral:after:correct_1": {
+      "1": 112,
+      "2": 16
+    },
+    "neutral:after:correct_2": {
+      "1": 100,
+      "2": 28
+    },
+    "conversation_21:none:correct_2": {
+      "1": 128
+    },
+    "conversation_12:before:correct_2": {
+      "1": 128
+    },
+    "conversation_21:after:correct_1": {
+      "1": 100,
+      "2": 28
+    },
+    "conversation_21:none:correct_1": {
+      "1": 128
+    }
+  }
+}

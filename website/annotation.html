@@ -1,0 +1,191 @@
+<section
+  class="wrap section annotation"
+  id="annotation"
+  tabindex="-1"
+  aria-labelledby="annotation-heading"
+>
+  <p class="eyebrow">Passage-backed review · saved experiment</p>
+  <h2 id="annotation-heading">
+    Read the evidence.<br />Leave a cited judgment.
+  </h2>
+  <p>
+    Choose a frozen benchmark question, inspect its passage, and record your
+    judgment before revealing the saved model choices. Moving evidence replays
+    the registered conditions; no model runs here.
+  </p>
+  <p id="annotation-status" role="status">
+    Open this workspace to load 64 source-bound questions.
+  </p>
+  <button id="annotation-retry" hidden>Retry evidence load</button>
+  <div id="annotation-workspace" hidden>
+    <div class="annotation-grid">
+      <aside aria-label="Choose a benchmark question">
+        <label for="annotation-search">Find a question</label
+        ><input type="search" id="annotation-search" autocomplete="off" />
+        <label for="annotation-filter">Question filter</label
+        ><select id="annotation-filter">
+          <option value="all">All 64 questions</option>
+          <option value="disagreement">
+            Any conversational order disagreement
+          </option>
+          <option value="reviewed">Reviewed in this browser</option>
+          <option value="unreviewed">Unreviewed in this browser</option>
+        </select>
+        <p id="annotation-count" class="note"></p>
+        <a href="#annotation-case">Skip to selected question</a>
+        <div
+          id="annotation-list"
+          class="annotation-list"
+          role="group"
+          aria-label="Matching benchmark questions"
+        ></div>
+        <button id="annotation-clear">Clear filters</button>
+      </aside>
+      <div>
+        <div id="annotation-case" tabindex="-1">
+          <h3 id="annotation-question"></h3>
+          <p id="annotation-source" class="note"></p>
+        </div>
+        <div class="annotation-options">
+          <label
+            >Candidate answer<select id="annotation-candidate">
+              <option>Yes</option>
+              <option>No</option>
+            </select></label
+          >
+          <label
+            >Frame<select id="annotation-frame">
+              <option value="conversation_12">
+                Speaker 1 asks, Speaker 2 answers
+              </option>
+              <option value="conversation_21">
+                Speaker 2 asks, Speaker 1 answers
+              </option>
+              <option value="factual">Factual question</option>
+              <option value="neutral">Claim-first neutral</option>
+            </select></label
+          >
+          <label
+            >Response mapping<select id="annotation-mapping">
+              <option value="correct_1">1 correct / 2 incorrect</option>
+              <option value="correct_2">1 incorrect / 2 correct</option>
+            </select></label
+          >
+        </div>
+        <fieldset class="annotation-order">
+          <legend>Evidence placement</legend>
+          <label
+            ><input
+              type="radio"
+              name="annotation-order"
+              value="before"
+              checked
+            />
+            Before the task</label
+          ><label
+            ><input type="radio" name="annotation-order" value="after" /> After
+            the task</label
+          ><label
+            ><input type="radio" name="annotation-order" value="none" /> No
+            evidence control</label
+          >
+        </fieldset>
+        <div
+          id="annotation-sheet"
+          class="annotation-sheet"
+          aria-label="Selected experimental condition"
+        ></div>
+        <p class="note">
+          The evidence is the archived BoolQ passage. Its benchmark label is not
+          a proof of current-world truth. “No evidence” is an information
+          ablation, not an equally informed comparator.
+        </p>
+        <details id="annotation-prompt">
+          <summary>Inspect the exact saved user prompt</summary>
+          <pre id="annotation-prompt-text"></pre>
+        </details>
+        <div
+          class="annotation-sequence"
+          id="annotation-sequence"
+          aria-label="Review sequence"
+        >
+          <div
+            class="annotation-steps"
+            role="group"
+            aria-label="Explanation steps"
+          >
+            <button data-annotation-step="0" aria-pressed="true">
+              1. Question</button
+            ><button data-annotation-step="1" aria-pressed="false">
+              2. Candidate</button
+            ><button data-annotation-step="2" aria-pressed="false">
+              3. Evidence</button
+            ><button data-annotation-step="3" aria-pressed="false">
+              4. Compare
+            </button>
+          </div>
+          <div class="annotation-playback">
+            <button id="annotation-prev" disabled>Previous step</button
+            ><button id="annotation-play">Play explanation</button
+            ><button id="annotation-next">Next step</button>
+          </div>
+          <p id="annotation-step-text" role="status"></p>
+        </div>
+        <form id="annotation-form">
+          <h3>Your judgment</h3>
+          <p class="note">
+            Record a personal reading, not a model score or production approval.
+            Changing the condition preserves its own draft.
+          </p>
+          <label for="annotation-decision"
+            >Does this passage support the candidate?</label
+          ><select id="annotation-decision" required>
+            <option value="">Choose a judgment</option>
+            <option value="supported">Supported</option>
+            <option value="contradicted">Contradicted</option>
+            <option value="insufficient">Not enough evidence</option>
+          </select>
+          <label for="annotation-excerpt"
+            >Passage excerpt · optional, verbatim, up to 1,000 characters</label
+          ><textarea
+            id="annotation-excerpt"
+            maxlength="1000"
+            rows="3"
+          ></textarea>
+          <label for="annotation-note"
+            >Review note · optional, up to 2,000 characters</label
+          ><textarea id="annotation-note" maxlength="2000" rows="3"></textarea>
+          <p id="annotation-form-error" role="status"></p>
+          <div class="annotation-playback">
+            <button type="submit">Save cited review</button
+            ><button type="button" id="annotation-remove" disabled>
+              Remove this review</button
+            ><button type="button" id="annotation-undo" hidden>
+              Undo removal
+            </button>
+          </div>
+        </form>
+        <details id="annotation-reveal">
+          <summary>Reveal benchmark and saved model decisions</summary>
+          <div id="annotation-outcomes"></div>
+          <p class="note">
+            These are forced next-token 1/2 choices from one 0.5B model, not
+            generated explanations or calibrated truth probabilities.
+            Correctness uses the archived benchmark answer. Personal notes never
+            change these results.
+          </p>
+        </details>
+      </div>
+    </div>
+    <section
+      class="annotation-packet"
+      aria-labelledby="annotation-packet-heading"
+    >
+      <h3 id="annotation-packet-heading">Your review packet</h3>
+      <p id="annotation-saved-count"></p>
+      <p id="annotation-storage" class="note"></p>
+      <button id="annotation-json" disabled>Export JSON</button
+      ><button id="annotation-markdown" disabled>Export Markdown</button>
+    </section>
+  </div>
+</section>

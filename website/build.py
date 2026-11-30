@@ -1,11 +1,15 @@
 """Build the static application from independently validated study outputs."""
 
+import base64
 import hashlib
 import html
 import json
 import shutil
+import subprocess
 import zipfile
 from pathlib import Path
+
+from annotation_build import build as build_annotation
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "website"
@@ -26,7 +30,12 @@ def main():
     content = (
         (WEB / "template.html")
         .read_text()
-        .replace("/* STYLE */", (WEB / "style.css").read_text())
+        .replace(
+            "/* STYLE */",
+            (WEB / "style.css").read_text()
+            + "\n"
+            + (WEB / "annotation.css").read_text(),
+        )
     )
     buttons = "".join(
         f'<button data-model="{key}" aria-pressed="{str(key == "gpt").lower()}">{html.escape(model["name"])}</button>'
@@ -119,11 +128,45 @@ def main():
             "<", "\\u003c"
         ),
     )
-    content = content.replace(
-        "APP_VERSION", hashlib.sha256((WEB / "app.js").read_bytes()).hexdigest()[:12]
-    ).replace("<!-- EDITOR -->", (WEB / "editor.html").read_text())
+    annotation, order_study, data_version = build_annotation(ROOT, WEB, DIST)
+    motion_version = hashlib.sha256((WEB / "motion.js").read_bytes()).hexdigest()[:12]
+    reading_version = hashlib.sha256((WEB / "reading.js").read_bytes()).hexdigest()[:12]
+    model_version = hashlib.sha256(
+        (WEB / "annotation-model.mjs").read_bytes()
+    ).hexdigest()[:12]
+    app = (
+        (WEB / "app.js")
+        .read_text()
+        .replace('"./motion.js"', f'"./motion.js?v={motion_version}"')
+        .replace('"./reading.js"', f'"./reading.js?v={reading_version}"')
+    )
+    annotation_js = (
+        (WEB / "annotation.js")
+        .read_text()
+        .replace(
+            '"./annotation-model.mjs"', f'"./annotation-model.mjs?v={model_version}"'
+        )
+        .replace("ANNOTATION_DATA_VERSION", data_version)
+    )
+    sri = lambda value: (
+        "sha256-" + base64.b64encode(hashlib.sha256(value.encode()).digest()).decode()
+    )
+    content = (
+        content.replace("<!-- ANNOTATION -->", annotation)
+        .replace("<!-- ORDER_STUDY -->", order_study)
+        .replace("APP_VERSION", hashlib.sha256(app.encode()).hexdigest()[:12])
+        .replace("APP_SRI", sri(app))
+        .replace(
+            "ANNOTATION_VERSION",
+            hashlib.sha256(annotation_js.encode()).hexdigest()[:12],
+        )
+        .replace("ANNOTATION_SRI", sri(annotation_js))
+        .replace("<!-- EDITOR -->", (WEB / "editor.html").read_text())
+    )
     (DIST / "index.html").write_text(content)
-    for name in ["app.js", "motion.js", "body.woff2"]:
+    (DIST / "app.js").write_text(app)
+    (DIST / "annotation.js").write_text(annotation_js)
+    for name in ["motion.js", "reading.js", "annotation-model.mjs", "body.woff2"]:
         shutil.copy2(WEB / name, DIST / name)
     (DIST / "mark.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#281e32"/><path d="M5 10h22M5 22h22" stroke="#eee2f3" stroke-width="2"/><circle cx="11" cy="10" r="4" fill="#f2c180"/><circle cx="21" cy="22" r="4" fill="#c9acd9"/></svg>'
@@ -142,7 +185,8 @@ def main():
             for folder in ["scripts", "tests", "website"]
             for p in (ROOT / folder).glob("*")
             if p.is_file()
-            and p.suffix in [".py", ".js", ".html", ".css", ".md", ".txt", ".woff2"]
+            and p.suffix
+            in [".py", ".js", ".mjs", ".html", ".css", ".md", ".txt", ".woff2"]
         ]
         + [
             ROOT / name
@@ -163,6 +207,11 @@ def main():
             ROOT / "sources/TruthfulQA-LICENSE",
         ]
     )
+    files += [
+        p
+        for p in (ROOT / "experiments/evidence-order-v2").rglob("*")
+        if p.is_file() and "__pycache__" not in p.parts and not p.name.endswith(".tmp")
+    ]
     with zipfile.ZipFile(
         DIST / "downloads/source.zip", "w", zipfile.ZIP_DEFLATED
     ) as archive:
@@ -170,6 +219,12 @@ def main():
             info = zipfile.ZipInfo(str(path.relative_to(ROOT)), (2026, 11, 28, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(info, path.read_bytes())
+    from verify_annotation import main as verify_annotation
+
+    verify_annotation()
+    subprocess.run(
+        ["node", "--test", str(WEB / "annotation-model.test.mjs")], check=True
+    )
     print(
         f"Built {DIST}: {len(data['cases'])} actual paired cases in five lazy model files"
     )

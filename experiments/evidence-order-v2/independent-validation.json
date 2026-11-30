@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "records": 3072,
+  "clusters": 64,
+  "summary_sha256": "83840934335b21c549dc8a6a667275ca0b4f2f08436d06f55923919ac628e82b",
+  "validator_sha256": "470c2c0afbbb531e322a194752121b2477a0c74c7b11cb26323de2384094cbbe",
+  "limits": "Checks frozen benchmark references and saved forced-choice arithmetic, not real-world truth or human utility."
+}

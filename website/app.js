@@ -1,3 +1,4 @@
+import { revealSection } from "./reading.js";
 import { motionControls } from "./motion.js";
 const $ = (id) => document.getElementById(id);
 const summary = JSON.parse($("summary-data").textContent);
@@ -162,6 +163,7 @@ document.addEventListener("click", async (event) => {
         "Copy unavailable. The address bar now contains the selected case link.";
     }
     history.replaceState(null, "", url);
+    revealSection($("lab"));
   }
   if (button.id === "more") {
     limit += 40;

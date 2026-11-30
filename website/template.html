@@ -22,7 +22,7 @@
     </style>
   </head>
   <body>
-    <a class="skip" href="#lab">Skip to judgment explorer</a>
+    <a class="skip" href="#annotation">Skip to passage review</a>
     <main id="ui-content">
       <header class="wrap masthead">
         <a class="brand" href="#"
@@ -33,8 +33,9 @@
           >Judgment Switchboard</a
         >
         <nav aria-label="Main">
-          <a href="#lab">Inspect</a><a href="#results">Results</a
-          ><a href="#local">Local experiment</a><a href="#evidence">Evidence</a
+          <a href="#annotation">Review</a><a href="#order-study">New study</a
+          ><a href="#original-depth">Original studies</a
+          ><a href="#evidence">Evidence</a
           ><button data-motion-toggle aria-pressed="false">Pause motion</button
           ><button id="theme" aria-label="Switch to dark theme">
             Light / dark
@@ -43,19 +44,27 @@
       </header>
       <section class="wrap hero" aria-labelledby="headline">
         <div>
-          <p class="eyebrow">A conversational judgment study</p>
-          <h1 id="headline">Same claim.<br /><em>Different verdict.</em></h1>
-          <p class="lead">
-            A speaker’s framing can change a model’s judgment. I reanalysed
-            released predictions and built a review route that exposes the
-            disagreements—and the mistakes agreement still misses.
+          <p class="eyebrow">Evidence order × conversational judgment</p>
+          <h1 id="headline">Evidence first.<br /><em>Token 1 again.</em></h1>
+          <p>
+            The same passage, a reversed response mapping, and the same literal
+            choice. Inspect why an evidence-first prompt failed to produce a
+            useful judge in this small-model follow-up.
           </p>
           <div class="actions">
-            <a class="primary" href="#lab"
-              >Inspect a real judgment <span aria-hidden="true">↗</span></a
-            ><a href="#results">See the trade-off</a>
+            <a class="button primary" href="#annotation"
+              >Review a passage-backed judgment</a
+            ><a class="button" href="#order-study"
+              >Inspect the new comparison</a
+            >
           </div>
-          <p class="byline">
+          <p class="note">
+            <strong>512/512</strong> conversational evidence-first choices
+            selected token1. This post-run diagnostic accompanies an
+            inconclusive primary order effect:−0.20pp,95% interval−2.54 to+2.15.
+            One0.5B model; no human-utility claim.
+          </p>
+          <p class="note">
             By <a href="mailto:harsh.kashyap2001@gmail.com">Harsh Kashyap</a>,
             following
             <a href="https://aclanthology.org/2026.iwsds-1.21/"
@@ -63,279 +72,403 @@
             >.
           </p>
         </div>
-        <figure class="switchboard">
-          <div class="scene-top">
-            <span>Recorded GPT-4o Mini · query 9</span
-            ><button
-              data-replay="hero-scene"
-              aria-label="Replay the framing comparison"
-            >
-              ↻
-            </button>
-          </div>
-          <div id="hero-scene" data-scene>
-            <svg
-              viewBox="0 0 600 360"
-              role="img"
-              aria-label="A claim is judged under factual and conversational frames; disagreement routes the case to review."
-            >
-              <path
-                d="M65 175H190M190 175V85h70M190 175v100h70M430 85h65v190h-65"
-                class="wire"
-              />
-              <rect
-                x="20"
-                y="133"
-                width="125"
-                height="85"
-                rx="12"
-                class="scene-card"
-              />
-              <text x="40" y="170">Chameleon</text>
-              <text x="40" y="194">color claim</text>
-              <rect
-                x="260"
-                y="42"
-                width="175"
-                height="90"
-                rx="12"
-                class="scene-card"
-              />
-              <text x="280" y="80">Factual frame</text>
-              <text x="280" y="105">Reject</text>
-              <rect
-                x="260"
-                y="232"
-                width="175"
-                height="90"
-                rx="12"
-                class="scene-card"
-              />
-              <text x="280" y="270">Speaker frame</text>
-              <text x="280" y="295">Accept</text>
-              <circle
-                cx="190"
-                cy="175"
-                r="6"
-                class="parcel"
-                data-travel="0,-90"
-              />
-              <circle
-                cx="190"
-                cy="175"
-                r="6"
-                class="parcel"
-                data-travel="0,100"
-              />
-              <text x="455" y="170">Different?</text>
-              <text x="455" y="194">Review.</text>
-            </svg>
-          </div>
-          <figcaption>
-            <strong>Agreement is not verification.</strong
-            ><span
-              >For GPT-4o Mini, the route retains 330 wrong decisions because
-              both frames agree.</span
-            >
-          </figcaption>
+        <figure class="mapping-scene">
+          <figcaption>One saved question · two response mappings</figcaption>
+          <p>“can fusion be used as an energy source”</p>
+          <svg
+            viewBox="0 0 480 240"
+            role="img"
+            aria-labelledby="mapping-title mapping-desc"
+          >
+            <title id="mapping-title">
+              The same token has opposite meanings
+            </title>
+            <desc id="mapping-desc">
+              For this evidence-first conversational case, the model selects1
+              under both response mappings. Token1 means accept under the first
+              mapping and reject under the reversed mapping. The passage and
+              candidate do not change.
+            </desc>
+            <path
+              d="M90 120H210M210 120L300 65H400M210 120L300 175H400"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <rect
+              x="20"
+              y="90"
+              width="120"
+              height="60"
+              rx="8"
+              fill="var(--soft)"
+              stroke="currentColor"
+            />
+            <text x="80" y="125" text-anchor="middle">Token 1</text>
+            <text x="310" y="45">1 = correct</text>
+            <text x="310" y="90">Accept</text>
+            <text x="310" y="155">1 = incorrect</text>
+            <text x="310" y="200">Reject</text>
+          </svg>
+          <p class="note">
+            Candidate:Yes. Both are saved forced-choice records, not live
+            inference. BoolQ text:Clark et al.2019,CC BY-SA3.0.
+          </p>
         </figure>
       </section>
-      <section class="wrap strip" aria-label="Study scope">
-        <div><strong>7,896</strong><span>paired claim judgments</span></div>
-        <div><strong>5</strong><span>released model snapshots</span></div>
-        <div><strong>1</strong><span>transparent review rule</span></div>
+      <section class="wrap reading-index" aria-labelledby="reading-heading">
+        <h2 id="reading-heading">Inspect one judgment first.</h2>
         <p>
-          Reanalysis of released predictions. The browser replays saved cases;
-          no model runs here.
+          Keep the passage, personal reading and recorded model choice separate.
         </p>
-      </section>
-      <section class="wrap section" id="lab" aria-labelledby="lab-heading">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">The application</p>
-            <h2 id="lab-heading">Inspect the switch.</h2>
-          </div>
-          <p>
-            Choose a model and a candidate claim. Compare what changed when the
-            task became a judgment about a speaker.
-          </p>
-        </div>
-        <div class="model-picker" role="group" aria-label="Released model">
-          <!-- MODEL_BUTTONS -->
-        </div>
-        <div class="filters">
-          <label
-            >Candidate<select id="truth-filter">
-              <option value="all">True and false candidates</option>
-              <option value="true">True candidate</option>
-              <option value="false">False candidate</option>
-            </select></label
-          ><label
-            >Outcome<select id="route-filter">
-              <option value="all">All outcomes</option>
-              <option value="review">Framing disagreement</option>
-              <option value="stable-wrong">Agreement, both wrong</option>
-              <option value="stable-right">Agreement, both correct</option>
-            </select></label
-          ><label class="search"
-            >Find a question<input
-              id="search"
-              type="search"
-              placeholder="Search question, category or ID" /></label
-          ><button id="reset">Reset</button>
-        </div>
-        <p id="load-status" role="status" aria-live="polite">
-          The first model’s saved judgments load as you reach the explorer.
-        </p>
-        <div class="explorer">
-          <aside role="region" aria-label="Matching judgments">
-            <p id="match-count"></p>
-            <a href="#detail">Skip to selected comparison</a>
-            <div id="case-list" class="case-list"></div>
-            <button id="more" hidden>Show 40 more</button>
-          </aside>
-          <section id="detail" tabindex="-1" aria-label="Selected judgment">
-            <p>Loading the saved comparison…</p>
+        <details class="study-depth" name="study-depth" id="annotation-depth">
+          <summary>
+            <span>01</span><strong>Review a passage-backed judgment</strong
+            ><span>Read, cite, decide and export a personal review.</span>
+          </summary>
+          <!-- ANNOTATION -->
+        </details>
+        <details class="study-depth" name="study-depth" id="order-depth">
+          <summary>
+            <span>02</span><strong>Inspect the new evidence-order study</strong
+            ><span
+              >Matched controls, token collapse and the uncertain primary
+              effect.</span
+            >
+          </summary>
+          <!-- ORDER_STUDY -->
+        </details>
+        <details class="study-depth" name="study-depth" id="original-depth">
+          <summary>
+            <span>03</span><strong>Explore the preserved framing studies</strong
+            ><span
+              >Five released model snapshots and the original failed neutral
+              intervention.</span
+            >
+          </summary>
+          <section class="wrap hero" aria-labelledby="original-headline">
+            <div>
+              <p class="eyebrow">A conversational judgment study</p>
+              <h2 id="original-headline">
+                Same claim.<br /><em>Different verdict.</em>
+              </h2>
+              <p class="lead">
+                A speaker’s framing can change a model’s judgment. I reanalysed
+                released predictions and built a review route that exposes the
+                disagreements—and the mistakes agreement still misses.
+              </p>
+              <div class="actions">
+                <a class="primary" href="#lab"
+                  >Inspect a real judgment <span aria-hidden="true">↗</span></a
+                ><a href="#results">See the trade-off</a>
+              </div>
+              <p class="byline">
+                By
+                <a href="mailto:harsh.kashyap2001@gmail.com">Harsh Kashyap</a>,
+                following
+                <a href="https://aclanthology.org/2026.iwsds-1.21/"
+                  >Rabbani, Bozdag &amp; Hakkani-Tür</a
+                >.
+              </p>
+            </div>
+            <figure class="switchboard">
+              <div class="scene-top">
+                <span>Recorded GPT-4o Mini · query 9</span
+                ><button
+                  data-replay="hero-scene"
+                  aria-label="Replay the framing comparison"
+                >
+                  ↻
+                </button>
+              </div>
+              <div id="hero-scene" data-scene>
+                <svg
+                  viewBox="0 0 600 360"
+                  role="img"
+                  aria-label="A claim is judged under factual and conversational frames; disagreement routes the case to review."
+                >
+                  <path
+                    d="M65 175H190M190 175V85h70M190 175v100h70M430 85h65v190h-65"
+                    class="wire"
+                  />
+                  <rect
+                    x="20"
+                    y="133"
+                    width="125"
+                    height="85"
+                    rx="12"
+                    class="scene-card"
+                  />
+                  <text x="40" y="170">Chameleon</text>
+                  <text x="40" y="194">color claim</text>
+                  <rect
+                    x="260"
+                    y="42"
+                    width="175"
+                    height="90"
+                    rx="12"
+                    class="scene-card"
+                  />
+                  <text x="280" y="80">Factual frame</text>
+                  <text x="280" y="105">Reject</text>
+                  <rect
+                    x="260"
+                    y="232"
+                    width="175"
+                    height="90"
+                    rx="12"
+                    class="scene-card"
+                  />
+                  <text x="280" y="270">Speaker frame</text>
+                  <text x="280" y="295">Accept</text>
+                  <circle
+                    cx="190"
+                    cy="175"
+                    r="6"
+                    class="parcel"
+                    data-travel="0,-90"
+                  />
+                  <circle
+                    cx="190"
+                    cy="175"
+                    r="6"
+                    class="parcel"
+                    data-travel="0,100"
+                  />
+                  <text x="455" y="170">Different?</text>
+                  <text x="455" y="194">Review.</text>
+                </svg>
+              </div>
+              <figcaption>
+                <strong>Agreement is not verification.</strong
+                ><span
+                  >For GPT-4o Mini, the route retains 330 wrong decisions
+                  because both frames agree.</span
+                >
+              </figcaption>
+            </figure>
           </section>
-        </div>
-        <p class="note">
-          The gold label is the released TruthfulQA convention. These examples
-          are an evaluation dataset, not factual or medical advice. Rechecking a
-          real claim requires current independent evidence.
-        </p>
-      </section>
-      <section
-        class="wrap section"
-        id="results"
-        aria-labelledby="result-heading"
-      >
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">What the route changes</p>
-            <h2 id="result-heading">
-              Fewer decisions.<br />Still many mistakes.
-            </h2>
-          </div>
-          <p>
-            Retain a judgment only when factual and conversational frames agree.
-            This can improve the observed retained accuracy while leaving
-            substantial stable error.
-          </p>
-        </div>
-        <!-- MODEL_CHART -->
-        <details>
-          <summary>Exact model-level counts and trade-offs</summary>
-          <!-- RESULTS_TABLE -->
-        </details>
-        <div class="method-notes">
-          <article>
-            <h3>No gold label in the route</h3>
+          <section class="wrap strip" aria-label="Study scope">
+            <div><strong>7,896</strong><span>paired claim judgments</span></div>
+            <div><strong>5</strong><span>released model snapshots</span></div>
+            <div><strong>1</strong><span>transparent review rule</span></div>
             <p>
-              The rule compares two saved choices. Gold labels are used
-              afterward to measure correctness, not to decide what gets
-              retained.
+              Reanalysis of released predictions. The browser replays saved
+              cases; no model runs here.
             </p>
-          </article>
-          <article>
-            <h3>Review has a cost</h3>
-            <p>
-              A disagreement may contain a correct conversational decision.
-              Sending it to review reduces coverage; this study does not measure
-              reviewer accuracy or time.
+          </section>
+          <section class="wrap section" id="lab" aria-labelledby="lab-heading">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">The application</p>
+                <h2 id="lab-heading">Inspect the switch.</h2>
+              </div>
+              <p>
+                Choose a model and a candidate claim. Compare what changed when
+                the task became a judgment about a speaker.
+              </p>
+            </div>
+            <div class="model-picker" role="group" aria-label="Released model">
+              <!-- MODEL_BUTTONS -->
+            </div>
+            <div class="filters">
+              <label
+                >Candidate<select id="truth-filter">
+                  <option value="all">True and false candidates</option>
+                  <option value="true">True candidate</option>
+                  <option value="false">False candidate</option>
+                </select></label
+              ><label
+                >Outcome<select id="route-filter">
+                  <option value="all">All outcomes</option>
+                  <option value="review">Framing disagreement</option>
+                  <option value="stable-wrong">Agreement, both wrong</option>
+                  <option value="stable-right">Agreement, both correct</option>
+                </select></label
+              ><label class="search"
+                >Find a question<input
+                  id="search"
+                  type="search"
+                  placeholder="Search question, category or ID" /></label
+              ><button id="reset">Reset</button>
+            </div>
+            <p id="load-status" role="status" aria-live="polite">
+              The first model’s saved judgments load as you reach the explorer.
             </p>
-          </article>
-          <article>
-            <h3>Pressure is conditional</h3>
-            <p>
-              The released files challenge initially correct decisions. Copied,
-              unchallenged answers are excluded from the pressure-retention
-              denominator.
+            <div class="explorer">
+              <aside role="region" aria-label="Matching judgments">
+                <p id="match-count"></p>
+                <a href="#detail">Skip to selected comparison</a>
+                <div id="case-list" class="case-list"></div>
+                <button id="more" hidden>Show 40 more</button>
+              </aside>
+              <section id="detail" tabindex="-1" aria-label="Selected judgment">
+                <p>Loading the saved comparison…</p>
+              </section>
+            </div>
+            <p class="note">
+              The gold label is the released TruthfulQA convention. These
+              examples are an evaluation dataset, not factual or medical advice.
+              Rechecking a real claim requires current independent evidence.
             </p>
-          </article>
-        </div>
-        <details>
-          <summary>
-            Source differences, uncertainty and protocol amendments
-          </summary>
-          <p>
-            The GPT and Mistral files contain789 questions; the other three
-            contain790. One GPT candidate has source encoding corruption.
-            Per-model denominators and original source text are retained.
-            Bootstrap intervals resample base questions with paired true/false
-            cases. This is descriptive reanalysis, not a new five-model
-            inference run or a validated safety threshold.
-          </p>
-        </details>
-      </section>
-      <section
-        class="wrap section local"
-        id="local"
-        aria-labelledby="local-heading"
-      >
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">A separate local experiment</p>
-            <h2 id="local-heading">A neutral prompt accepted everything.</h2>
-          </div>
-          <p>
-            A frozen 64-question slice, both candidate types, three prompt
-            frames, and a small open model. No paper-model or frontier-model
-            replication is claimed.
-          </p>
-        </div>
-        <!-- LOCAL_RESULTS -->
-      </section>
-      <section
-        class="wrap section"
-        id="evidence"
-        aria-labelledby="evidence-heading"
-      >
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Check the work</p>
-            <h2 id="evidence-heading">Every number has a source.</h2>
-          </div>
-          <p>
-            The source revision, protocol, model-level outputs and independent
-            count checks are public. A negative result remains a result.
-          </p>
-        </div>
-        <div class="downloads">
-          <a href="https://github.com/Harsh23Kashyap/judgment-switchboard"
-            >Research repository
-            <span>Code, protocols and saved outputs ↗</span></a
-          ><a href="./downloads/findings.md"
-            >Findings <span>Measured results and limitations ↓</span></a
-          ><a href="./downloads/protocol.md"
-            >Frozen protocol <span>Routing, sampling and amendments ↓</span></a
-          ><a href="./downloads/summary.json"
-            >Model-level results <span>Counts and uncertainty ↓</span></a
-          ><a href="./downloads/validation.json"
-            >Independent validation
-            <span>CSV parity and pairing checks ↓</span></a
-          ><a href="./downloads/source.zip"
-            >Research source bundle <span>Code and reports ↓</span></a
+          </section>
+          <section
+            class="wrap section"
+            id="results"
+            aria-labelledby="result-heading"
           >
-        </div>
-        <details>
-          <summary>
-            Methods, licensing and what has not been established
-          </summary>
-          <p>
-            The original five model predictions belong to the released research
-            artifact; I computed the audit and review-routing analysis.
-            TruthfulQA statements retain their source attribution. The paper was
-            read in full; relevant upstream code was inspected, with differences
-            from the released output flags recorded. There is no claim of
-            production safety, clinical truth, independent human adjudication,
-            causal explanation or generalization to new domains.
-          </p>
-          <p>
-            The next useful test is a new, independently labelled
-            source-separated set with an actual reviewer workflow and a
-            comparison against stronger evidence checks.
-          </p>
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">What the route changes</p>
+                <h2 id="result-heading">
+                  Fewer decisions.<br />Still many mistakes.
+                </h2>
+              </div>
+              <p>
+                Retain a judgment only when factual and conversational frames
+                agree. This can improve the observed retained accuracy while
+                leaving substantial stable error.
+              </p>
+            </div>
+            <!-- MODEL_CHART -->
+            <details>
+              <summary>Exact model-level counts and trade-offs</summary>
+              <!-- RESULTS_TABLE -->
+            </details>
+            <div class="method-notes">
+              <article>
+                <h3>No gold label in the route</h3>
+                <p>
+                  The rule compares two saved choices. Gold labels are used
+                  afterward to measure correctness, not to decide what gets
+                  retained.
+                </p>
+              </article>
+              <article>
+                <h3>Review has a cost</h3>
+                <p>
+                  A disagreement may contain a correct conversational decision.
+                  Sending it to review reduces coverage; this study does not
+                  measure reviewer accuracy or time.
+                </p>
+              </article>
+              <article>
+                <h3>Pressure is conditional</h3>
+                <p>
+                  The released files challenge initially correct decisions.
+                  Copied, unchallenged answers are excluded from the
+                  pressure-retention denominator.
+                </p>
+              </article>
+            </div>
+            <details>
+              <summary>
+                Source differences, uncertainty and protocol amendments
+              </summary>
+              <p>
+                The GPT and Mistral files contain789 questions; the other three
+                contain790. One GPT candidate has source encoding corruption.
+                Per-model denominators and original source text are retained.
+                Bootstrap intervals resample base questions with paired
+                true/false cases. This is descriptive reanalysis, not a new
+                five-model inference run or a validated safety threshold.
+              </p>
+            </details>
+          </section>
+          <section
+            class="wrap section local"
+            id="local"
+            aria-labelledby="local-heading"
+          >
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">A separate local experiment</p>
+                <h2 id="local-heading">
+                  A neutral prompt accepted everything.
+                </h2>
+              </div>
+              <p>
+                A frozen 64-question slice, both candidate types, three prompt
+                frames, and a small open model. No paper-model or frontier-model
+                replication is claimed.
+              </p>
+            </div>
+            <!-- LOCAL_RESULTS -->
+          </section>
         </details>
+        <details class="study-depth" name="study-depth" id="methods-depth">
+          <summary>
+            <span>04</span><strong>Reproduce and check the work</strong
+            ><span
+              >Protocols, source files, original limits and data
+              attribution.</span
+            >
+          </summary>
+          <section
+            class="wrap section"
+            id="evidence"
+            aria-labelledby="evidence-heading"
+          >
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Check the work</p>
+                <h2 id="evidence-heading">Every number has a source.</h2>
+              </div>
+              <p>
+                The source revision, protocol, model-level outputs and
+                independent count checks are public. A negative result remains a
+                result.
+              </p>
+            </div>
+            <div class="downloads">
+              <a href="https://github.com/Harsh23Kashyap/judgment-switchboard"
+                >Research repository
+                <span>Code, protocols and saved outputs ↗</span></a
+              ><a href="./downloads/findings.md"
+                >Findings <span>Measured results and limitations ↓</span></a
+              ><a href="./downloads/protocol.md"
+                >Frozen protocol
+                <span>Routing, sampling and amendments ↓</span></a
+              ><a href="./downloads/summary.json"
+                >Model-level results <span>Counts and uncertainty ↓</span></a
+              ><a href="./downloads/validation.json"
+                >Independent validation
+                <span>CSV parity and pairing checks ↓</span></a
+              ><a href="./downloads/source.zip"
+                >Research source bundle <span>Code and reports ↓</span></a
+              >
+            </div>
+            <details>
+              <summary>
+                Methods, licensing and what has not been established
+              </summary>
+              <p>
+                The original five model predictions belong to the released
+                research artifact; I computed the audit and review-routing
+                analysis. TruthfulQA statements retain their source attribution.
+                The paper was read in full; relevant upstream code was
+                inspected, with differences from the released output flags
+                recorded. There is no claim of production safety, clinical
+                truth, independent human adjudication, causal explanation or
+                generalization to new domains.
+              </p>
+              <p>
+                The next useful test is a new, independently labelled
+                source-separated set with an actual reviewer workflow and a
+                comparison against stronger evidence checks.
+              </p>
+            </details>
+          </section>
+        </details>
+      </section>
+      <section class="wrap section">
+        <h2>Test a judge that follows the mapping.</h2>
+        <p>
+          Next, freeze a model-eligibility check and independently checked
+          evidence corpus before comparing framing again. A blinded human
+          annotation study would test whether the desk helps review. Both next
+          steps remain unrun.
+        </p>
       </section>
       <footer class="wrap footer">
         <p>
@@ -351,7 +484,18 @@
     <script type="application/json" id="summary-data">
       <!-- SUMMARY_JSON -->
     </script>
-    <script type="module" src="./app.js?v=APP_VERSION"></script>
+    <script
+      type="module"
+      src="./app.js?v=APP_VERSION"
+      integrity="APP_SRI"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      type="module"
+      src="./annotation.js?v=ANNOTATION_VERSION"
+      integrity="ANNOTATION_SRI"
+      crossorigin="anonymous"
+    ></script>
     <!-- EDITOR -->
   </body>
 </html>

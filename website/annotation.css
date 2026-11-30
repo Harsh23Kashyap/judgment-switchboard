@@ -1,0 +1,283 @@
+.annotation-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.65fr) minmax(0, 1.7fr);
+  gap: 48px;
+  margin-top: 32px;
+}
+.annotation-grid > * {
+  min-width: 0;
+}
+.annotation label,
+.annotation fieldset {
+  display: block;
+  margin: 16px 0 8px;
+}
+.annotation input:not([type="radio"]),
+.annotation select,
+.annotation textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.annotation textarea {
+  resize: vertical;
+}
+.annotation-list {
+  max-height: 480px;
+  overflow: auto;
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+  padding: 4px;
+}
+.annotation-list button {
+  text-align: left;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.annotation-list button[aria-current="true"] {
+  border: 2px solid var(--focus);
+}
+.annotation-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.annotation-order {
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+}
+.annotation-order label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 16px 8px 0;
+  min-height: 44px;
+}
+.annotation-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-left: 3px solid var(--focus);
+  padding: 24px;
+  background: var(--surface);
+  margin: 24px 0;
+}
+.annotation-sheet article {
+  padding: 16px 0;
+  overflow-wrap: anywhere;
+}
+.annotation-sheet .passage-block {
+  background: var(--soft);
+  padding: 24px;
+  border: 1px solid var(--line);
+}
+.annotation-sheet h4 {
+  margin: 0 0 12px;
+  font-size: calc(16px * var(--font-scale));
+}
+.annotation-sheet p {
+  white-space: pre-wrap;
+}
+.annotation pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: calc(14px * var(--font-scale));
+  padding: 16px;
+  background: var(--surface);
+}
+.annotation-sequence {
+  border-block: 1px solid var(--line);
+  padding: 24px 0;
+  margin: 24px 0;
+}
+.annotation-steps,
+.annotation-playback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.annotation-steps button {
+  flex: 1 1 120px;
+}
+.annotation form {
+  margin: 32px 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.annotation-packet {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.annotation-packet button {
+  margin: 8px 8px 0 0;
+}
+.annotation .table-wrap {
+  overflow: auto;
+  max-width: 100%;
+}
+.annotation table {
+  width: 100%;
+}
+.annotation [hidden] {
+  display: none !important;
+}
+.annotation-sheet [data-current="true"] {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+#annotation-form-error {
+  color: var(--bad);
+  min-height: 1.65em;
+}
+#annotation-case {
+  scroll-margin-top: 24px;
+}
+#annotation-question {
+  font-size: calc(26px * var(--font-scale));
+  overflow-wrap: anywhere;
+  margin: 0 0 16px;
+}
+.annotation h3 {
+  margin-top: 24px;
+}
+.large-type .annotation-grid,
+.large-type .annotation-options {
+  grid-template-columns: 1fr;
+}
+.large-type .annotation-list {
+  max-height: 360px;
+}
+@media (max-width: 800px) {
+  .annotation-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .annotation-options {
+    grid-template-columns: 1fr;
+  }
+  .annotation-list {
+    max-height: 280px;
+  }
+  .annotation-sheet {
+    padding: 16px;
+  }
+  .annotation-sheet .passage-block {
+    padding: 16px;
+  }
+  .annotation form {
+    padding: 16px;
+  }
+  .annotation-order label {
+    display: flex;
+  }
+}
+.mapping-scene {
+  margin: 0;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  align-self: center;
+}
+.mapping-scene figcaption {
+  font-size: calc(13px * var(--font-scale));
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.mapping-scene svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 20px 0;
+}
+.mapping-scene text {
+  font-family: Franklin, sans-serif;
+  font-size: 18px;
+  fill: currentColor;
+}
+.reading-index {
+  margin-block: 48px;
+}
+.reading-index > p {
+  margin: 16px 0 32px;
+}
+.study-depth {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.study-depth:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.study-depth > summary {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding: 24px 8px;
+  min-height: 80px;
+}
+.study-depth > summary > span {
+  font-size: calc(14px * var(--font-scale));
+  color: var(--muted);
+}
+.study-depth > summary strong {
+  font-size: calc(20px * var(--font-scale));
+  line-height: 1.4;
+}
+.study-depth > .wrap {
+  width: 100%;
+}
+.study-depth .hero {
+  margin-top: 32px;
+}
+.study-depth .hero h2 {
+  font-size: calc(48px * var(--font-scale));
+}
+.study-depth[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+.study-depth:not([open]) > :not(summary) {
+  display: none !important;
+}
+.large-type .study-depth > summary {
+  grid-template-columns: 32px minmax(0, 1fr);
+}
+.large-type .study-depth > summary > span:last-child {
+  grid-column: 2;
+}
+.large-type .hero {
+  grid-template-columns: 1fr;
+}
+.annotation textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+@media (max-width: 800px) {
+  .study-depth > summary {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .study-depth > summary > span:last-child {
+    grid-column: 2;
+  }
+  .mapping-scene {
+    padding: 20px;
+  }
+  .study-depth .hero h2 {
+    font-size: calc(34px * var(--font-scale));
+  }
+  .hero h1 {
+    font-size: calc(40px * var(--font-scale));
+  }
+}

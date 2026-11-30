@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "recorded": 3072,
+  "expected": 3072,
+  "manifest_sha256": "ca19e822de6c4ac302687d12a6dcaef0899f7c65cb866e1fe78d73e9c1f43459",
+  "model_load_seconds": 21.001180584000394,
+  "total_wall_seconds": 235.76287220799895,
+  "predictions_sha256": "d629738b157114b64f5445dcbc3d93ba8535aa7f96a83ece30e4eab731e37cbb"
+}

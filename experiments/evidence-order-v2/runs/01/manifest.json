@@ -1,0 +1,26 @@
+{
+  "schema": "evidence-order-execution/v1",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+  "inputs_sha256": "6c50c78bd78fb37b7096bf64808e42e0ca06b63eefb42fff2bed49f20aeeee3c",
+  "protocol_sha256": "d4951c21db2f920b9da1868e07b044e5ce9b713d310ce60d899e06eb1c0b7a45",
+  "runner_sha256": "ec5663a508482b59e59d6bdac70f0516a6a02c230f8d7926e40dc284da909fca",
+  "analysis_sha256": "bbeb25b9fca60ee098e60e262d5534500095dee0831cfa0b4f54336f3caf73d9",
+  "validator_sha256": "470c2c0afbbb531e322a194752121b2477a0c74c7b11cb26323de2384094cbbe",
+  "torch": "2.15.0",
+  "transformers": "5.24.1",
+  "python": "3.14.7",
+  "device": "mps",
+  "dtype": "torch.float16",
+  "choice_token_ids": [
+    16,
+    17
+  ],
+  "calls": 3072,
+  "max_input_tokens": 345,
+  "total_input_tokens": 500912,
+  "token_lengths_sha256": "a514c0147599b35135cd38d443230e695b7dfea381466a45b23eeda3efc2805e",
+  "git_head": "f49f239c5ef4849fbc71da4080ccde65d0c02499",
+  "scoring": "Final next-token logits restricted to 1/2 after fixed assistant JSON prefix; ties choose1; no generated answer"
+}
