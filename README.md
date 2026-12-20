@@ -4,6 +4,9 @@ A research application following From Fact to Judgment by Rabbani, Bozdag and Ha
 
 The paired reanalysis and independent count validation cover 7,896 units across five released model snapshots. A separate fresh local experiment completed 384 forced-choice decisions. Its claim-first prompt accepted every candidate, scoring 50% on a balanced slice; this failed intervention is reported alongside the factual baseline rather than presented as an improvement. No original paper-model generation or production-safety claim is made.
 
+
+For the commands below, first use the isolated research checkout described in the [reproduction guide](presentation/REPRODUCING.md). This branch also contains maintained website and publishing changes.
+
 ```sh
 uv sync --frozen
 uv run python scripts/acquire.py
